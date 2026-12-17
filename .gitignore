@@ -1,0 +1,87 @@
+# ---- secrets: never commit ----
+.env
+*.env
+.env.*
+!.env.example
+
+# ---- python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- confidential: the submitted manuscript ----
+# Every page is watermarked "Confidential reviewer copy ... Unauthorized
+# sharing, redistribution, or disclosure is strictly prohibited."
+33616_Mind_the_Gap_Bridging_AI.pdf
+*Mind_the_Gap*.pdf
+
+# ---- third-party survey data and instruments ----
+# ANES and WVS require individual registration and data-use agreements; the
+# battleground file is proprietary. None may be redistributed. The ANES and WVS
+# raw files live outside the repo (~/Downloads); only the battleground workbook
+# and the questionnaire PDFs sit inside it.
+#
+# NOTE on pattern anchoring: these all contain a slash or a leading slash, so
+# they match only at the repo root. A bare `anes/` would match ANY directory of
+# that name at any depth and would silently exclude analysis/anes/ - i.e. most
+# of the codebase. Do not add unanchored directory names here.
+/battleground/*.xlsx
+/battleground/*.csv
+/battleground/*.pdf
+/wvs/*.csv
+/wvs/*.dta
+/wvs/*.sav
+/wvs/*.pdf
+/anes/
+*_QUESTIONNAIRE_*.pdf
+anes_pilot_*.pdf
+*codebook_full.txt
+*_all_columns.txt
+
+# ---- generated packages (rebuild with the package_*.sh scripts) ----
+papf_clean_package/
+papf_paper_pipeline/
+
+# ---- large binary checkpoints ----
+*.npz
+
+# ---- run logs and scratch ----
+*.log
+nohup.out
+
+# ---- internal working notes (kept on disk, not tracked) ----
+analysis/VERIFIED_REPORT.md
+analysis/paper_audit.md
+analysis/ADVISOR_HANDOFF.md
+analysis/NAVIGATION.md
+analysis/icml_plan.md
+analysis/interpretability_plan.md
+analysis/failed_untested_remediation.md
+analysis/rebuttal_drafts.md
+
+# ---- generated artifacts: regenerate by running the pipeline ----
+*.jsonl
+**/experiment_plan.json
+**/*_results.json
+**/experiment_results*.json
+**/experiment_metrics*.csv
+**/psi_features*.csv
+**/frontier_curve.csv
+**/calibration_results.json
+**/feature_status.json
+fireworks_models.txt
+analysis/PIPELINE_AND_CHANGES.md
+analysis/RESEARCH_DIRECTION.md
+package_for_advisor.sh
+package_paper_pipeline.sh
+papf_datasets/
+papf_datasets.zip
+DATASETS_README.md
+package_datasets.sh
